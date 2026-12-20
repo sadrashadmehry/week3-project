@@ -85,15 +85,15 @@ private fun ColumnScope.ExpenseForm(group: Group, onSaved: () -> Unit) {
 
     Column(Modifier.weight(1f).fillMaxWidth().verticalScroll(rememberScrollState())) {
         Text(group.name, style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
-        Spacer(Modifier.height(Dimens.spacingMd))
+        Spacer(Modifier.height(Dimens.spacingSm))
         FieldError(titleError, "Enter an expense title.") {
             TextInput("Expense title", title, { title = it })
         }
-        Spacer(Modifier.height(Dimens.spacingMd))
+        Spacer(Modifier.height(Dimens.spacingSm))
         FieldError(amountError, "Enter a whole amount greater than zero.") {
             NumberInput("Amount (tomans)", amount, { amount = it })
         }
-        Spacer(Modifier.height(Dimens.spacingMd))
+        Spacer(Modifier.height(Dimens.spacingSm))
         FieldError(payerError, "Select who paid.") {
             SelectInput("Payer", labels, payer?.let { labels[group.members.indexOf(it)] },
                 { label -> payerId = group.members[labels.indexOf(label)].id }, Modifier.fillMaxWidth())
