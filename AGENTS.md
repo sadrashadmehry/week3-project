@@ -5,10 +5,12 @@ ExpenseSplit is a Kotlin Android app built with Jetpack Compose and Material 3. 
 ## Implementation
 
 - Start from `app/src/main/java/com/mse/expensesplit/ui/screens/GroupScreen.kt`. Follow the selected group ID from `MainActivity.kt` and preserve the existing Home flow.
-- For screen work, open the [Figma design](https://www.figma.com/design/UYhCGiVeUDWbzPwIEBvmAO/Untitled?node-id=13-3) and read [DesignMapping.md](docs/DesignMapping.md) to match the Compose components and theme tokens to the designs. Reuse the supplied buttons and inputs, and use theme tokens for color, typography, and spacing.
+- For screen work, open the [course community design](https://www.figma.com/community/file/1714242173389916229) (the implementation used an imported copy of the same frames) and read [DesignMapping.md](docs/DesignMapping.md) to match the Compose components and theme tokens to the designs. Reuse the supplied buttons and inputs, and use theme tokens for color, typography, and spacing.
 - Use `GroupStore` for members and expenses. A newly created group starts with zero members, so the workflow must let users add members before recording an expense.
 - Validate the expense title, positive whole-toman amount representable as a `Long`, payer from the current group, and at least one participant from the group. Show errors beside their fields and save only valid expenses. Validate the member name when the user tries to add a member.
 - Build the receipt from the saved expenses. Show the list, total, and the transfers from `SettlementCalculator.calculateTransfers`, resolving member IDs to names. Handle empty groups and groups with no payments to settle.
+
+The group opens its Receipt screen. Add expense opens the form for that group, and a valid Save expense returns to the updated receipt. Use the Android or toolbar Back action to leave the form without saving. The Figma frames for this workflow are Add Expense (26:2), Add Expense - Errors (26:99), and Receipt (26:71).
 
 ## Locked starter code
 
@@ -16,7 +18,7 @@ Keep `data/SettlementCalculator.kt`, `ui/components/Buttons.kt`, `ui/components/
 
 ## Verification
 
-Run these commands from the repository root.
+Run these commands from the repository root using JDK 21, Gradle 9.2.1, Android Gradle Plugin 9.0.1, compile SDK 36.1 and build tools 36.1.0. The dependency mirrors in settings.gradle.kts support the network where the starter was built.
 
 ```sh
 ./gradlew assembleDebug
